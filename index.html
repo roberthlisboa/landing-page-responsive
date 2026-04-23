@@ -3,634 +3,1166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz 21 Anos, Minha Kushina! ❤️</title>
+    <title>Gerador de Planos de Aula - Matemática (BNCC)</title>
     <style>
         :root {
-            --rosa-kushina: #ff69b4;
-            --vermelho-rasengan: #ff3366;
-            --dourado-naruto: #fff3a5;
-            --vermelho-cabelo: #ff3333;
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --white: #ffffff;
+            --success: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Arial', cursive;
-            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
-            color: #5a1a1a;
-            margin: 0;
-            padding: 20px;
-            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
+            padding: 20px;
+            color: #333;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 1200px;
             margin: 0 auto;
-            position: relative;
-            z-index: 1;
         }
 
-        .header {
-            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.1));
-            padding: 100px 20px;
-            border-radius: 20px;
-            margin: 20px 0;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            border: 3px solid white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('/api/placeholder/800/400') center/cover;
-            opacity: 0.3;
-            z-index: -1;
-        }
-
-        h1 {
-            font-size: 2.8em;
-            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
-            color: var(--vermelho-rasengan);
-            margin: 0 0 10px 0;
-            letter-spacing: 2px;
-        }
-
-        .quote-card {
-            background: rgba(255,255,255,0.9);
-            padding: 25px;
+        header {
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 15px;
-            margin: 20px 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: 2px solid var(--rosa-kushina);
-            position: relative;
-            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
 
-        .quote-card::before {
-            content: '';
-            position: absolute;
-            top: -10px;
-            right: -10px;
-            width: 40px;
-            height: 40px;
-            background: var(--rosa-kushina);
-            border-radius: 50%;
-            opacity: 0.2;
-            transition: all 0.3s ease;
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
-        .quote-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(255,51,102,0.3);
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
         }
 
-        .quote-card:hover::before {
-            transform: scale(5);
-            opacity: 0.1;
-        }
-
-        .kushina-img {
-            width: 200px;
-            border-radius: 50%;
-            border: 5px solid white;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            margin: 20px;
-            transition: transform 0.3s ease;
-        }
-
-        .kushina-img:hover {
-            transform: rotate(5deg) scale(1.05);
-            box-shadow: 0 15px 25px rgba(255,51,102,0.4);
-        }
-
-        .love-letter {
-            background: rgba(255,255,255,0.95);
+        .form-section {
+            background: var(--white);
             padding: 30px;
             border-radius: 15px;
-            margin: 40px 0;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border: 3px solid var(--rosa-kushina);
-            text-align: left;
-            line-height: 1.6;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
             font-size: 1.1em;
         }
 
-        .love-letter::before {
-            content: '❤️';
-            position: absolute;
-            top: -20px;
-            left: -20px;
-            font-size: 40px;
-            animation: heartbeat 1.2s infinite;
-        }
-
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-
-        .floating-hearts span {
-            position: fixed;
-            font-size: 24px;
-            animation: float 6s infinite linear;
-            pointer-events: none;
-            opacity: 0;
-            z-index: 0;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .secret-message {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            background: var(--rosa-kushina);
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
-            z-index: 100;
-        }
-
-        .secret-message:hover {
-            transform: rotate(360deg) scale(1.1);
-        }
-
-        .memory-box {
-            background: rgba(255,255,255,0.9);
-            padding: 20px;
-            border-radius: 15px;
-            margin: 30px 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            text-align: center;
-            border: 2px solid var(--rosa-kushina);
-        }
-
-        .memory-box h3 {
-            color: var(--vermelho-rasengan);
-            margin-top: 0;
-        }
-
-        .memory-container {
-            display: flex;
-            overflow-x: auto;
-            padding: 10px 0;
-            gap: 15px;
-            scroll-behavior: smooth;
-        }
-
-        .memory-card {
-            flex: 0 0 200px;
-            height: 120px;
-            background: #f5f5f5;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            padding: 10px;
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
             transition: all 0.3s ease;
         }
 
-        .memory-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(255,51,102,0.3);
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
         }
 
-        .red-hair-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 2s ease;
+        textarea {
+            resize: vertical;
+            min-height: 100px;
         }
 
-        .red-strand {
-            position: absolute;
-            background: var(--vermelho-cabelo);
-            height: 2px;
-            width: 100px;
-            transform-origin: left center;
-            animation: wavyHair 5s infinite ease-in-out;
-            opacity: 0.7;
-        }
-
-        @keyframes wavyHair {
-            0%, 100% { transform: rotate(10deg) scale(1); }
-            50% { transform: rotate(-5deg) scale(1.05); }
-        }
-
-        .chakra-button {
-            background: linear-gradient(45deg, #ff3366, #ff69b4);
+        .btn {
+            background: var(--secondary-color);
+            color: var(--white);
             border: none;
-            border-radius: 30px;
-            color: white;
-            padding: 12px 25px;
+            padding: 15px 30px;
             font-size: 1.1em;
-            font-weight: bold;
+            border-radius: 8px;
             cursor: pointer;
-            margin: 20px 0;
-            box-shadow: 0 5px 15px rgba(255,51,102,0.3);
             transition: all 0.3s ease;
-        }
-
-        .chakra-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255,51,102,0.5);
-        }
-
-        .wishes-scroll {
-            max-height: 200px;
-            overflow-y: auto;
-            padding: 10px;
-            background: rgba(255,255,255,0.7);
-            border-radius: 10px;
-            margin: 20px 0;
-            border: 1px solid var(--rosa-kushina);
-        }
-
-        .wish {
-            padding: 10px;
-            border-bottom: 1px dashed #ffccdd;
-            text-align: left;
-        }
-
-        .wish:last-child {
-            border-bottom: none;
-        }
-
-        /* Estilos para os confetes */
-        .confetti-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-            overflow: hidden;
-        }
-
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 20px;
-            background-color: #f2d74e;
-            opacity: 0.8;
-            animation: fall linear forwards;
-        }
-
-        @keyframes fall {
-            0% {
-                transform: translateY(-100vh) rotate(0deg);
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        /* Celebração com emojis */
-        .celebration {
-            font-size: 1.5em;
             font-weight: bold;
-            color: var(--vermelho-rasengan);
-            margin: 20px 0;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .btn-print {
+            background: var(--accent-color);
+        }
+
+        .btn-print:hover {
+            background: #c0392b;
+        }
+
+        .result-section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .result-section.visible {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .plan-header {
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .plan-header h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .plan-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: var(--light-bg);
             padding: 15px;
-            background: rgba(255,255,255,0.8);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            animation: pulse 2s infinite;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+        .info-card h3 {
+            color: var(--primary-color);
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
         }
 
-        @media (max-width: 600px) {
-            .header {
-                padding: 60px 15px;
+        .info-card p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .plan-section {
+            margin-bottom: 30px;
+        }
+
+        .plan-section h3 {
+            color: var(--primary-color);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateX(5px);
+        }
+
+        .skill-code {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .skill-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .descriptor-tag {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
             }
-            
-            h1 {
-                font-size: 2em;
+
+            .form-section, .btn, header {
+                display: none !important;
             }
-            
-            .love-letter {
+
+            .result-section {
+                display: block !important;
+                box-shadow: none;
                 padding: 20px;
+            }
+
+            .print-only {
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+                color: #666;
+                font-style: italic;
+            }
+
+            .plan-header {
+                border-bottom: 2px solid #000;
+            }
+
+            .info-card {
+                border: 1px solid #ddd;
+                border-left: 4px solid #3498db;
+            }
+
+            .skill-card {
+                border: 1px solid #ddd;
+                border-left: 4px solid #e74c3c;
+                page-break-inside: avoid;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loading.visible {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-section, .result-section {
+                padding: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                margin-right: 0;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>Feliz 21 Anos, Minha Kushina! 🎉</h1>
-            <h3>Você ilumina meu mundo como o Chakra da Kurama! ✨</h3>
-        </div>
+        <header>
+            <h1>📚 Gerador de Planos de Aula</h1>
+            <p>Matemática - 6º ao 9º Ano (BNCC)</p>
+        </header>
 
-        <div class="celebration">
-            🎉 FELIZ ANIVERSÁRIO!!! 🎉
-        </div>
-
-        <img src="https://i.pinimg.com/736x/84/7d/c2/847dc2b6f786d8f09a9bba62800b1c20.jpg" 
-             alt="Kushina" 
-             class="kushina-img" id="kushina-img">
-
-        <div id="quotes-container"></div>
-
-        <div class="memory-box">
-            <h3>Nossas Memórias Preciosas 📜</h3>
-            <div class="memory-container">
-                <div class="memory-card">"Nossa primeira partida juntos ☕"</div>
-                <div class="memory-card">"Nossas calls até de madrugada 🍿"</div>
-                <div class="memory-card">"Nossos nicks combinando 🧵"</div>
-                <div class="memory-card">"Nosso juramento ninja de amor eterno 🥷"</div>
-                <div class="memory-card">"O nosso eterno 'Mazokita' ❤️"</div>
-            </div>
-        </div>
-
-        <div class="love-letter">
-            <p>Minha querida Camilly,</p>
-            <p>Hoje celebramos não apenas seus 21 anos, mas cada momento mágico que construímos juntos. Você é:</p>
-            <ul>
-                <li>Minha força quando me sinto fraco 🛡️</li>
-                <li>Minha luz nas horas mais escuras 💡</li>
-                <li>A razão do meu sorriso todos os dias 😊</li>
-                <li>Minha parceira de aventuras na Vila da Folha 🍥</li>
-                <li>A Kushina do meu coração, com cabelos vermelhos que flutuam com determinação 🌀</li>
-                <li>A kunoichi mais corajosa que já conheci 👊</li>
-            </ul>
-            <p>Assim como a Kushina protegeu Naruto, eu prometo ser seu porto seguro em todas as tempestades. Que nossos próximos capítulos sejam tão incríveis quanto o arco de Pain!</p>
-            <p>Lembra quando a Kushina disse: "Não importa quão forte é a tempestade, só importa o quanto seu coração aguenta"? Você me ensinou que o amor verdadeiro é como o chakra: invisível, mas a força que move tudo.</p>
-            <p>Com todo meu amor,</p>
-            <p style="text-align: right; font-weight: bold;">Seu Namorado Ninja 🥷❤️</p>
-        </div>
-
-        <button class="chakra-button" onclick="activateRedHair()">Ativar Modo Kushina! 🌀</button>
-
-        <div class="wishes-scroll">
-            <h3>Desejos de Aniversário</h3>
-            <div id="wishes-container">
-                <div class="wish">
-                    <p><strong>Tsunade:</strong> "Que você tenha a força de um Sannin e a felicidade de uma Hokage nesse novo ano de vida!"</p>
+        <section class="form-section">
+            <form id="lessonPlanForm">
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="grade">Ano Escolar:</label>
+                            <select id="grade" required>
+                                <option value="">Selecione o ano...</option>
+                                <option value="6">6º Ano</option>
+                                <option value="7">7º Ano</option>
+                                <option value="8">8º Ano</option>
+                                <option value="9">9º Ano</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="theme">Unidade Temática:</label>
+                            <select id="theme" required disabled>
+                                <option value="">Selecione o ano primeiro...</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-                <div class="wish">
-                    <p><strong>Kakashi:</strong> "Parabéns! Desculpe o atraso, estava perdido no caminho da vida..."</p>
+
+                <div class="form-group">
+                    <label for="topic">Objeto de Conhecimento / Tópico:</label>
+                    <select id="topic" required disabled>
+                        <option value="">Selecione a unidade temática primeiro...</option>
+                    </select>
                 </div>
-                <div class="wish">
-                    <p><strong>Minato:</strong> "Eu love tu! Feliz aniversário, minha Kushina!"</p>
+
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="duration">Duração da Aula:</label>
+                            <input type="text" id="duration" placeholder="Ex: 2 aulas de 50 minutos" required>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="class">Turma:</label>
+                            <input type="text" id="class" placeholder="Ex: 6º Ano A" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div>
-                <input type="text" id="new-wish" placeholder="Adicione seu desejo..." style="width: 70%; padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
-                <button onclick="addWish()" style="padding: 8px 15px; background: var(--rosa-kushina); color: white; border: none; border-radius: 5px; cursor: pointer;">Enviar</button>
-            </div>
+
+                <div class="form-group">
+                    <label for="objectives">Objetivos Específicos da Aula:</label>
+                    <textarea id="objectives" placeholder="Descreva os objetivos específicos que deseja trabalhar nesta aula..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="methodology">Metodologia / Estratégias:</label>
+                    <textarea id="methodology" placeholder="Descreva as estratégias de ensino que pretende utilizar..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="resources">Recursos Didáticos:</label>
+                    <textarea id="resources" placeholder="Liste os recursos que serão utilizados (quadro, livro, materiais manipulativos, etc.)" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="assessment">Avaliação:</label>
+                    <textarea id="assessment" placeholder="Descreva como será realizada a avaliação dos alunos..." rows="3"></textarea>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-success">🎯 Gerar Plano de Aula</button>
+                    <button type="reset" class="btn">🔄 Limpar Formulário</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Gerando plano de aula alinhado à BNCC...</p>
         </div>
 
-        <div class="secret-message" onclick="showSecret()">
-            <span style="color: white; font-size: 24px;">🔓</span>
-        </div>
+        <section class="result-section" id="resultSection">
+            <div class="print-only">
+                <p>Plano de Aula gerado em <span id="printDate"></span></p>
+            </div>
+
+            <div class="plan-header">
+                <h2>Plano de Aula de Matemática</h2>
+            </div>
+
+            <div class="plan-info">
+                <div class="info-card">
+                    <h3>Turma</h3>
+                    <p id="displayClass"></p>
+                </div>
+                <div class="info-card">
+                    <h3>Duração</h3>
+                    <p id="displayDuration"></p>
+                </div>
+                <div class="info-card">
+                    <h3>Ano Escolar</h3>
+                    <p id="displayGrade"></p>
+                </div>
+                <div class="info-card">
+                    <h3>Unidade Temática</h3>
+                    <p id="displayTheme"></p>
+                </div>
+            </div>
+
+            <div class="plan-section">
+                <h3>📖 Objeto de Conhecimento</h3>
+                <p id="displayTopic" style="font-size: 1.2em; color: #555;"></p>
+            </div>
+
+            <div class="plan-section">
+                <h3>🎯 Objetivos Específicos</h3>
+                <p id="displayObjectives" style="line-height: 1.8;"></p>
+            </div>
+
+            <div class="plan-section">
+                <h3>📚 Habilidades da BNCC</h3>
+                <div class="skills-container" id="skillsContainer">
+                    <!-- Skills will be inserted here -->
+                </div>
+            </div>
+
+            <div class="plan-section">
+                <h3>🔍 Descritores Associados</h3>
+                <div id="descriptorsContainer">
+                    <!-- Descriptors will be inserted here -->
+                </div>
+            </div>
+
+            <div class="plan-section">
+                <h3>👨‍🏫 Metodologia / Estratégias</h3>
+                <p id="displayMethodology" style="line-height: 1.8; white-space: pre-line;"></p>
+            </div>
+
+            <div class="plan-section">
+                <h3>📝 Recursos Didáticos</h3>
+                <p id="displayResources" style="line-height: 1.8; white-space: pre-line;"></p>
+            </div>
+
+            <div class="plan-section">
+                <h3>✅ Avaliação</h3>
+                <p id="displayAssessment" style="line-height: 1.8; white-space: pre-line;"></p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button onclick="window.print()" class="btn btn-print">🖨️ Imprimir Plano</button>
+                <button onclick="generateNewPlan()" class="btn">📋 Novo Plano</button>
+            </div>
+        </section>
     </div>
 
-    <div class="floating-hearts"></div>
-    <div class="red-hair-animation" id="red-hair"></div>
-    <div class="confetti-container" id="confetti-container"></div>
-
     <script>
-        // Frases amorosas interativas com referências a Kushina
-        const quotes = [
-            "Seu sorriso é meu Rasengan particular! 💫",
-            "Você é meu verdadeiro 'Dattebayo'! 🦊",
-            "Nosso amor é mais forte que o Selamento da Morte! 💀❤️",
-            "Sua determinação me inspira mais que a Tsunade! 🍃",
-            "Cada dia contigo é melhor que o melhor filler de Naruto! 📖",
-            "Você é minha melhor Jutsu de Invocação! 🐸",
-            "Como Kushina, seu cabelo vermelho é a marca da nossa história de amor! ❤️",
-            "Teu abraço aquece mais que o Katon: Goukakyuu no Jutsu! 🔥",
-            "Juntos, somos mais fortes que a Aliança Shinobi! 🍃",
-            "Você é mais preciosa que todos os pergaminhos de Konoha! 📜",
-            "Com você, até os fillers valem a pena! 📺",
-            "Seu amor me protege melhor que o Susanoo! 🛡️"
-        ];
+        // Base de dados BNCC - Matemática 6º ao 9º Ano
+        const bnccData = {
+            "6": {
+                themes: [
+                    {
+                        id: "numeros",
+                        name: "Números",
+                        topics: [
+                            {
+                                name: "Sistema de numeração decimal",
+                                skills: [
+                                    {
+                                        code: "EF06MA01",
+                                        description: "Comparar, ordenar, ler e escrever números naturais e números racionais cuja representação decimal é finita, fazendo uso da reta numérica.",
+                                        descriptors: ["D1 - Identificar números naturais", "D2 - Comparar números naturais"]
+                                    },
+                                    {
+                                        code: "EF06MA02",
+                                        description: "Reconhecer o sistema de numeração decimal, como o que prevaleceu no mundo ocidental, e destacar semelhanças e diferenças com outros sistemas, de modo a sistematizar suas principais características (base, valor posicional e função do zero), utilizando, inclusive, a composição e decomposição de números naturais e números racionais em sua representação decimal.",
+                                        descriptors: ["D3 - Compreender o sistema decimal", "D4 - Valor posicional dos números"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Operações com números naturais",
+                                skills: [
+                                    {
+                                        code: "EF06MA03",
+                                        description: "Resolver e elaborar problemas que envolvam cálculos (mentais ou escritos, exatos ou aproximados) com números naturais, por meio de estratégias variadas, com compreensão dos processos neles envolvidos com e sem uso de calculadora.",
+                                        descriptors: ["D5 - Resolver problemas com adição e subtração", "D6 - Resolver problemas com multiplicação e divisão"]
+                                    },
+                                    {
+                                        code: "EF06MA04",
+                                        description: "Construir algoritmo em linguagem natural e representá-lo por fluxograma que indique a resolução de um problema simples (por exemplo, se um número natural qualquer é par).",
+                                        descriptors: ["D7 - Desenvolver pensamento algorítmico", "D8 - Lógica matemática"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Frações e decimais",
+                                skills: [
+                                    {
+                                        code: "EF06MA05",
+                                        description: "Classificar números naturais em primos e compostos, estabelecer relações entre números, expressas pelos termos 'é múltiplo de', 'é divisor de', 'é fator de', e estabelecer, por meio de investigações, critérios de divisibilidade por 2, 3, 4, 5, 6, 8, 9, 10, 100 e 1000.",
+                                        descriptors: ["D9 - Identificar números primos e compostos", "D10 - Critérios de divisibilidade"]
+                                    },
+                                    {
+                                        code: "EF06MA06",
+                                        description: "Associar as representações 10%, 25%, 50%, 75% e 100% respectivamente à décima parte, quarta parte, metade, três quartos e um inteiro, para calcular porcentagens de maneira mental, relacionando-as à fração ou à representação decimal, em contextos diversos.",
+                                        descriptors: ["D11 - Compreender frações", "D12 - Relacionar fração e decimal"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "algebra",
+                        name: "Álgebra",
+                        topics: [
+                            {
+                                name: "Padrões e sequências",
+                                skills: [
+                                    {
+                                        code: "EF06MA07",
+                                        description: "Compreender que a relação de igualdade matemática não se altera ao adicionar, subtrair, multiplicar ou dividir os seus dois membros por um mesmo número e utilizar essa noção para determinar valores desconhecidos na resolução de problemas.",
+                                        descriptors: ["D13 - Igualdade matemática", "D14 - Propriedades das operações"]
+                                    },
+                                    {
+                                        code: "EF06MA08",
+                                        description: "Reconhecer que as relações de igualdade matemática não se alteram ao adicionar, subtrair, multiplicar ou dividir os seus dois membros por um mesmo número e utilizar essa noção para determinar valores desconhecidos na resolução de equações.",
+                                        descriptors: ["D15 - Equações do 1º grau", "D16 - Resolução de problemas algébricos"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "geometria",
+                        name: "Geometria",
+                        topics: [
+                            {
+                                name: "Figuras geométricas planas",
+                                skills: [
+                                    {
+                                        code: "EF06MA09",
+                                        description: "Identificar, nomear e comparar figuras geométricas espaciais, reconhecendo-as em objetos do mundo real e associando-as a planificações.",
+                                        descriptors: ["D17 - Figuras planas e espaciais", "D18 - Visualização geométrica"]
+                                    },
+                                    {
+                                        code: "EF06MA10",
+                                        description: "Construir algoritmos em linguagem natural e representá-los por fluxograma que indiquem a solução de um problema simples, identificando as etapas e decisões a serem tomadas.",
+                                        descriptors: ["D19 - Pensamento computacional", "D20 - Sequência lógica"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "probabilidade",
+                        name: "Probabilidade e Estatística",
+                        topics: [
+                            {
+                                name: "Coleta e organização de dados",
+                                skills: [
+                                    {
+                                        code: "EF06MA11",
+                                        description: "Interpretar e construir tabelas e gráficos de frequências resultantes de pesquisas com dados qualitativos ou quantitativos.",
+                                        descriptors: ["D21 - Leitura de gráficos", "D22 - Interpretação de dados"]
+                                    },
+                                    {
+                                        code: "EF06MA12",
+                                        description: "Identificar a natureza aleatória de fenômenos naturais e do cotidiano, e compreender que há graus de incerteza nos resultados.",
+                                        descriptors: ["D23 - Noção de probabilidade", "D24 - Análise de chances"]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "7": {
+                themes: [
+                    {
+                        id: "numeros",
+                        name: "Números",
+                        topics: [
+                            {
+                                name: "Números inteiros",
+                                skills: [
+                                    {
+                                        code: "EF07MA01",
+                                        description: "Resolver e elaborar problemas com números inteiros, envolvendo as operações (adição, subtração, multiplicação, divisão e potenciação), por meio de estratégias diversas, utilizando o cálculo mental e algoritmos.",
+                                        descriptors: ["D25 - Operações com inteiros", "D26 - Números negativos"]
+                                    },
+                                    {
+                                        code: "EF07MA02",
+                                        description: "Resolver e elaborar problemas que envolvam porcentagens, como os que lidam com acréscimos e decréscimos simples, utilizando estratégias pessoais, cálculo mental e calculadora, no contexto de educação financeira.",
+                                        descriptors: ["D27 - Porcentagem", "D28 - Juros simples"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Números racionais",
+                                skills: [
+                                    {
+                                        code: "EF07MA03",
+                                        description: "Comparar e ordenar números racionais em diferentes contextos e associá-los a pontos na reta numérica.",
+                                        descriptors: ["D29 - Reta numérica", "D30 - Ordem dos racionais"]
+                                    },
+                                    {
+                                        code: "EF07MA04",
+                                        description: "Resolver e elaborar problemas que envolvam operações com números racionais (adição, subtração, multiplicação, divisão e potenciação).",
+                                        descriptors: ["D31 - Operações com racionais", "D32 - Frações equivalentes"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "algebra",
+                        name: "Álgebra",
+                        topics: [
+                            {
+                                name: "Expressões algébricas",
+                                skills: [
+                                    {
+                                        code: "EF07MA05",
+                                        description: "Resolver problemas que envolvam variação de proporcionalidade direta e de proporcionalidade inversa entre duas grandezas, utilizando estratégias diversas.",
+                                        descriptors: ["D33 - Proporcionalidade direta", "D34 - Proporcionalidade inversa"]
+                                    },
+                                    {
+                                        code: "EF07MA06",
+                                        description: "Reconhecer situações que representam proporcionalidade direta e resolver problemas envolvendo esse tipo de proporcionalidade.",
+                                        descriptors: ["D35 - Razão e proporção", "D36 - Regra de três"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Equações do 1º grau",
+                                skills: [
+                                    {
+                                        code: "EF07MA07",
+                                        description: "Representar por meio de símbolos diversos e utilizar procedimentos de cálculo para expressar a relação entre grandezas diretamente proporcionais.",
+                                        descriptors: ["D37 - Linguagem algébrica", "D38 - Generalização"]
+                                    },
+                                    {
+                                        code: "EF07MA08",
+                                        description: "Traduzir situações-problema para a linguagem algébrica, utilizando letras para representar valores desconhecidos.",
+                                        descriptors: ["D39 - Tradução algébrica", "D40 - Incógnitas"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "geometria",
+                        name: "Geometria",
+                        topics: [
+                            {
+                                name: "Ângulos e triângulos",
+                                skills: [
+                                    {
+                                        code: "EF07MA09",
+                                        description: "Utilizar as propriedades do ângulo oposto pelo vértice e dos ângulos formados por uma transversal com retas paralelas para resolver problemas.",
+                                        descriptors: ["D41 - Ângulos opostos pelo vértice", "D42 - Retas paralelas cortadas por transversal"]
+                                    },
+                                    {
+                                        code: "EF07MA10",
+                                        description: "Demonstrar que a soma dos ângulos internos de um triângulo é 180°, utilizando argumentos geométricos.",
+                                        descriptors: ["D43 - Soma dos ângulos do triângulo", "D44 - Demonstrações geométricas"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "probabilidade",
+                        name: "Probabilidade e Estatística",
+                        topics: [
+                            {
+                                name: "Análise de dados",
+                                skills: [
+                                    {
+                                        code: "EF07MA11",
+                                        description: "Interpretar e analisar dados apresentados em tabelas ou gráficos, identificando tendências e relações entre variáveis.",
+                                        descriptors: ["D45 - Análise de tendências", "D46 - Variáveis estatísticas"]
+                                    },
+                                    {
+                                        code: "EF07MA12",
+                                        description: "Calcular a média aritmética de um conjunto de dados e compreender seu significado como indicador de tendência central.",
+                                        descriptors: ["D47 - Média aritmética", "D48 - Medidas de tendência central"]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "8": {
+                themes: [
+                    {
+                        id: "numeros",
+                        name: "Números",
+                        topics: [
+                            {
+                                name: "Potenciação e radiciação",
+                                skills: [
+                                    {
+                                        code: "EF08MA01",
+                                        description: "Efetuar cálculos com potências de expoentes inteiros e aplicar esse conhecimento na notação científica.",
+                                        descriptors: ["D49 - Potenciação", "D50 - Notação científica"]
+                                    },
+                                    {
+                                        code: "EF08MA02",
+                                        description: "Resolver e elaborar problemas usando a relação entre potenciação e radiciação, para representar uma raiz como potência de expoente fracionário.",
+                                        descriptors: ["D51 - Radiciação", "D52 - Expoente fracionário"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Dízimas periódicas",
+                                skills: [
+                                    {
+                                        code: "EF08MA03",
+                                        description: "Resolver e elaborar problemas de contagem cuja resolução envolva a aplicação do princípio multiplicativo.",
+                                        descriptors: ["D53 - Princípio multiplicativo", "D54 - Contagem"]
+                                    },
+                                    {
+                                        code: "EF08MA04",
+                                        description: "Resolver e elaborar problemas que envolvam cálculo de porcentagens e acréscimos e decréscimos sucessivos.",
+                                        descriptors: ["D55 - Porcentagens sucessivas", "D56 - Acréscimos e decréscimos"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "algebra",
+                        name: "Álgebra",
+                        topics: [
+                            {
+                                name: "Expressões algébricas",
+                                skills: [
+                                    {
+                                        code: "EF08MA05",
+                                        description: "Reconhecer e utilizar procedimentos para a obtenção de uma fração geratriz para uma dízima periódica.",
+                                        descriptors: ["D57 - Fração geratriz", "D58 - Dízimas periódicas"]
+                                    },
+                                    {
+                                        code: "EF08MA06",
+                                        description: "Resolver e elaborar problemas que envolvam cálculo do valor numérico de expressões algébricas.",
+                                        descriptors: ["D59 - Valor numérico", "D60 - Expressões literais"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Equações do 1º e 2º grau",
+                                skills: [
+                                    {
+                                        code: "EF08MA07",
+                                        description: "Resolver e elaborar problemas que envolvam equações do 1º grau com uma incógnita.",
+                                        descriptors: ["D61 - Equações do 1º grau", "D62 - Resolução de equações"]
+                                    },
+                                    {
+                                        code: "EF08MA08",
+                                        description: "Resolver e elaborar problemas relacionados ao seu contexto próximo, que possam ser modelados por equações polinomiais de 2º grau do tipo ax² = b.",
+                                        descriptors: ["D63 - Equações do 2º grau incompletas", "D64 - Modelagem matemática"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "geometria",
+                        name: "Geometria",
+                        topics: [
+                            {
+                                name: "Transformações geométricas",
+                                skills: [
+                                    {
+                                        code: "EF08MA09",
+                                        description: "Identificar a simetria de rotação, translação e reflexão em figuras geométricas planas.",
+                                        descriptors: ["D65 - Simetria", "D66 - Transformações isométricas"]
+                                    },
+                                    {
+                                        code: "EF08MA10",
+                                        description: "Demonstrar propriedades de quadriláteros por meio da identificação e da utilização das propriedades dos triângulos.",
+                                        descriptors: ["D67 - Quadriláteros", "D68 - Propriedades geométricas"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Teorema de Pitágoras",
+                                skills: [
+                                    {
+                                        code: "EF08MA11",
+                                        description: "Resolver e elaborar problemas que envolvam o teorema de Pitágoras ou as relações de proporcionalidade envolvidas.",
+                                        descriptors: ["D69 - Teorema de Pitágoras", "D70 - Triângulo retângulo"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "probabilidade",
+                        name: "Probabilidade e Estatística",
+                        topics: [
+                            {
+                                name: "Medidas de dispersão",
+                                skills: [
+                                    {
+                                        code: "EF08MA12",
+                                        description: "Identificar a natureza aleatória de fenômenos determinísticos e não determinísticos.",
+                                        descriptors: ["D71 - Fenômenos aleatórios", "D72 - Determinístico vs aleatório"]
+                                    },
+                                    {
+                                        code: "EF08MA13",
+                                        description: "Classificar eventos como improváveis, possíveis, equiprováveis e certos, em situações do cotidiano.",
+                                        descriptors: ["D73 - Classificação de eventos", "D74 - Probabilidade clássica"]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "9": {
+                themes: [
+                    {
+                        id: "numeros",
+                        name: "Números",
+                        topics: [
+                            {
+                                name: "Números reais",
+                                skills: [
+                                    {
+                                        code: "EF09MA01",
+                                        description: "Reconhecer que, uma vez fixada uma unidade de comprimento, existem segmentos de reta cujo comprimento não é expresso por número racional.",
+                                        descriptors: ["D75 - Números irracionais", "D76 - Números reais"]
+                                    },
+                                    {
+                                        code: "EF09MA02",
+                                        description: "Reconhecer os números reais como a união dos conjuntos dos números racionais e irracionais.",
+                                        descriptors: ["D77 - Conjunto dos reais", "D78 - Reta real"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Notação científica",
+                                skills: [
+                                    {
+                                        code: "EF09MA03",
+                                        description: "Efetuar cálculos com números reais, inclusive potências com expoentes fracionários.",
+                                        descriptors: ["D79 - Operações com reais", "D80 - Potências com expoente racional"]
+                                    },
+                                    {
+                                        code: "EF09MA04",
+                                        description: "Resolver e elaborar problemas com números reais, inclusive em notação científica, envolvendo diferentes operações.",
+                                        descriptors: ["D81 - Notação científica avançada", "D82 - Ordem de grandeza"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "algebra",
+                        name: "Álgebra",
+                        topics: [
+                            {
+                                name: "Equações do 2º grau",
+                                skills: [
+                                    {
+                                        code: "EF09MA05",
+                                        description: "Resolver e elaborar problemas que envolvam equações do 2º grau do tipo ax² + bx + c = 0.",
+                                        descriptors: ["D83 - Fórmula de Bhaskara", "D84 - Raízes da equação"]
+                                    },
+                                    {
+                                        code: "EF09MA06",
+                                        description: "Compreender os processos de resolução algébrica de sistemas de equações do 1º grau com duas incógnitas.",
+                                        descriptors: ["D85 - Sistemas de equações", "D86 - Métodos de resolução"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Funções",
+                                skills: [
+                                    {
+                                        code: "EF09MA07",
+                                        description: "Explorar relações de dependência entre grandezas, por meio da construção de gráficos e análise de suas propriedades.",
+                                        descriptors: ["D87 - Funções", "D88 - Gráficos de funções"]
+                                    },
+                                    {
+                                        code: "EF09MA08",
+                                        description: "Resolver e elaborar problemas que envolvam relações de proporcionalidade direta e inversa.",
+                                        descriptors: ["D89 - Função afim", "D90 - Coeficientes linear e angular"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "geometria",
+                        name: "Geometria",
+                        topics: [
+                            {
+                                name: "Semelhança de triângulos",
+                                skills: [
+                                    {
+                                        code: "EF09MA09",
+                                        description: "Demonstrar relações métricas no triângulo retângulo, entre elas o teorema de Pitágoras, utilizando, inclusive, a semelhança de triângulos.",
+                                        descriptors: ["D91 - Semelhança de triângulos", "D92 - Relações métricas"]
+                                    },
+                                    {
+                                        code: "EF09MA10",
+                                        description: "Resolver e elaborar problemas que envolvam relações trigonométricas no triângulo retângulo (seno, cosseno e tangente).",
+                                        descriptors: ["D93 - Razões trigonométricas", "D94 - Seno, cosseno e tangente"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Círculo e circunferência",
+                                skills: [
+                                    {
+                                        code: "EF09MA11",
+                                        description: "Resolver e elaborar problemas que envolvam medidas de ângulos em circunferências.",
+                                        descriptors: ["D95 - Ângulos na circunferência", "D96 - Arco e ângulo central"]
+                                    },
+                                    {
+                                        code: "EF09MA12",
+                                        description: "Resolver e elaborar problemas que envolvam medidas de comprimentos e áreas do círculo e da circunferência.",
+                                        descriptors: ["D97 - Comprimento da circunferência", "D98 - Área do círculo"]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "probabilidade",
+                        name: "Probabilidade e Estatística",
+                        topics: [
+                            {
+                                name: "Probabilidade condicional",
+                                skills: [
+                                    {
+                                        code: "EF09MA13",
+                                        description: "Calcular a probabilidade de eventos, com base na construção da frequência esperada, reconhecendo essa probabilidade como o limite da frequência relativa.",
+                                        descriptors: ["D99 - Probabilidade frequentista", "D100 - Frequência relativa"]
+                                    },
+                                    {
+                                        code: "EF09MA14",
+                                        description: "Resolver e elaborar problemas de contagem envolvendo o princípio multiplicativo.",
+                                        descriptors: ["D101 - Princípio fundamental da contagem", "D102 - Arranjos e combinações"]
+                                    }
+                                ]
+                            },
+                            {
+                                name: "Análise estatística",
+                                skills: [
+                                    {
+                                        code: "EF09MA15",
+                                        description: "Descrever, interpretar e representar graficamente dados de uma pesquisa, utilizando medidas de tendência central e de dispersão.",
+                                        descriptors: ["D103 - Medidas de dispersão", "D104 - Desvio padrão"]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
 
-        // Adicionar cards de frases
-        const container = document.getElementById('quotes-container');
-        quotes.forEach((quote, index) => {
-            const card = document.createElement('div');
-            card.className = 'quote-card';
-            card.innerHTML = `
-                <p>${quote}</p>
-                <div style="text-align: right; margin-top: 10px;">
-                    ${'❤️'.repeat(Math.min(index % 4 + 1, 3))}
-                </div>
-            `;
+        // Elementos do DOM
+        const gradeSelect = document.getElementById('grade');
+        const themeSelect = document.getElementById('theme');
+        const topicSelect = document.getElementById('topic');
+        const form = document.getElementById('lessonPlanForm');
+        const loading = document.getElementById('loading');
+        const resultSection = document.getElementById('resultSection');
+
+        // Popular unidades temáticas quando o ano é selecionado
+        gradeSelect.addEventListener('change', function() {
+            const grade = this.value;
+            themeSelect.innerHTML = '<option value="">Selecione a unidade temática...</option>';
+            topicSelect.innerHTML = '<option value="">Selecione a unidade temática primeiro...</option>';
+            topicSelect.disabled = true;
+
+            if (grade && bnccData[grade]) {
+                themeSelect.disabled = false;
+                bnccData[grade].themes.forEach((theme, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = theme.name;
+                    themeSelect.appendChild(option);
+                });
+            } else {
+                themeSelect.disabled = true;
+            }
+        });
+
+        // Popular tópicos quando a unidade temática é selecionada
+        themeSelect.addEventListener('change', function() {
+            const grade = gradeSelect.value;
+            const themeIndex = this.value;
+            topicSelect.innerHTML = '<option value="">Selecione o objeto de conhecimento...</option>';
             
-            // Efeito de cores ao clicar
-            card.addEventListener('click', () => {
-                const hue = Math.floor(Math.random() * 50) + 330; // Tons de rosa e vermelho
-                card.style.background = `hsl(${hue}, 80%, 90%)`;
-                createHearts(20);
+            if (grade && themeIndex !== '' && bnccData[grade] && bnccData[grade].themes[themeIndex]) {
+                topicSelect.disabled = false;
+                bnccData[grade].themes[themeIndex].topics.forEach((topic, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = topic.name;
+                    topicSelect.appendChild(option);
+                });
+            } else {
+                topicSelect.disabled = true;
+            }
+        });
+
+        // Gerar plano de aula
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Mostrar loading
+            loading.classList.add('visible');
+            resultSection.classList.remove('visible');
+
+            // Simular processamento
+            setTimeout(() => {
+                generatePlan();
+                loading.classList.remove('visible');
+                resultSection.classList.add('visible');
+                
+                // Scroll suave até o resultado
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 1500);
+        });
+
+        function generatePlan() {
+            const grade = gradeSelect.value;
+            const themeIndex = themeSelect.value;
+            const topicIndex = topicSelect.value;
+            
+            // Dados do formulário
+            const classroom = document.getElementById('class').value;
+            const duration = document.getElementById('duration').value;
+            const objectives = document.getElementById('objectives').value;
+            const methodology = document.getElementById('methodology').value;
+            const resources = document.getElementById('resources').value;
+            const assessment = document.getElementById('assessment').value;
+
+            // Obter dados da BNCC
+            const theme = bnccData[grade].themes[themeIndex];
+            const topic = theme.topics[topicIndex];
+
+            // Preencher informações básicas
+            document.getElementById('displayClass').textContent = classroom;
+            document.getElementById('displayDuration').textContent = duration;
+            document.getElementById('displayGrade').textContent = `${grade}º Ano`;
+            document.getElementById('displayTheme').textContent = theme.name;
+            document.getElementById('displayTopic').textContent = topic.name;
+            document.getElementById('displayObjectives').textContent = objectives;
+            document.getElementById('displayMethodology').textContent = methodology || 'Não especificado';
+            document.getElementById('displayResources').textContent = resources || 'Não especificado';
+            document.getElementById('displayAssessment').textContent = assessment || 'Não especificado';
+
+            // Gerar cards de habilidades
+            const skillsContainer = document.getElementById('skillsContainer');
+            skillsContainer.innerHTML = '';
+
+            topic.skills.forEach(skill => {
+                const skillCard = document.createElement('div');
+                skillCard.className = 'skill-card';
+                skillCard.innerHTML = `
+                    <div class="skill-code">${skill.code}</div>
+                    <div class="skill-description">${skill.description}</div>
+                `;
+                skillsContainer.appendChild(skillCard);
             });
-            
-            container.appendChild(card);
-        });
 
-        // Corações flutuantes
-        function createHeart() {
-            const heart = document.createElement('span');
-            heart.innerHTML = Math.random() > 0.7 ? '💕' : '❤️';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 5 + 's';
-            document.querySelector('.floating-hearts').appendChild(heart);
-            
-            setTimeout(() => heart.remove(), 6000);
-        }
-        setInterval(createHeart, 500);
+            // Gerar descritores
+            const descriptorsContainer = document.getElementById('descriptorsContainer');
+            descriptorsContainer.innerHTML = '';
 
-        // Explosão de corações
-        function createHearts(num) {
-            for (let i = 0; i < num; i++) {
-                setTimeout(() => createHeart(), i * 50);
-            }
-        }
+            const allDescriptors = [];
+            topic.skills.forEach(skill => {
+                skill.descriptors.forEach(desc => {
+                    if (!allDescriptors.includes(desc)) {
+                        allDescriptors.push(desc);
+                    }
+                });
+            });
 
-        // Mensagem secreta
-        function showSecret() {
-            const messages = [
-                "Você é minha Hokage do Amor! Cada dia ao seu lado é uma missão especial que aceito com honra! 🥷💘",
-                "Como Kushina e Minato, nosso amor transcende todas as dimensões! 💖",
-                "Se pudesse, eu selaria a Kyuubi do meu coração em você, porque só você consegue domá-lo! ❤️‍🔥",
-                "Você é meu sonho realizado, muito mais importante que ser Hokage! 👑"
-            ];
-            
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            
-            if(confirm(randomMessage)) {
-                window.location.href = 'https://youtu.be/ap_gt_IyERg?t=10';
-            }
+            allDescriptors.forEach(descriptor => {
+                const tag = document.createElement('span');
+                tag.className = 'descriptor-tag';
+                tag.textContent = descriptor;
+                descriptorsContainer.appendChild(tag);
+            });
+
+            // Definir data de impressão
+            document.getElementById('printDate').textContent = new Date().toLocaleDateString('pt-BR');
         }
 
-        // Animação de cabelo vermelho (estilo Kushina)
-        function activateRedHair() {
-            const hairContainer = document.getElementById('red-hair');
-            hairContainer.innerHTML = ''; // Limpar animações anteriores
-            
-            // Criar mechas de cabelo
-            for (let i = 0; i < 50; i++) {
-                const strand = document.createElement('div');
-                strand.className = 'red-strand';
-                strand.style.left = Math.random() * 100 + '%';
-                strand.style.top = Math.random() * 100 + '%';
-                strand.style.width = (Math.random() * 150 + 50) + 'px';
-                strand.style.height = (Math.random() * 2 + 1) + 'px';
-                strand.style.animationDelay = (Math.random() * 2) + 's';
-                strand.style.transform = `rotate(${Math.random() * 360}deg)`;
-                
-                hairContainer.appendChild(strand);
-            }
-            
-            hairContainer.style.opacity = 1;
-            setTimeout(() => {
-                hairContainer.style.opacity = 0;
-            }, 10000); // Duração da animação: 10 segundos
-            
-            // Adicionar uma frase da Kushina quando ativar
-            const kushimaQuotes = [
-                "Eu farei de vocês obedientes através do meu cabelo!",
-                "Não me faça usar meu cabelo vermelho ardente!",
-                "Você sabe por que meu cabelo se levanta? É porque eu vou ser a próxima Jinchūriki!",
-                "Dattebane! Meu cabelo vai mostrar a você o que é determinação!"
-            ];
-            
-            alert(kushimaQuotes[Math.floor(Math.random() * kushimaQuotes.length)]);
-            createHearts(30);
+        function generateNewPlan() {
+            resultSection.classList.remove('visible');
+            form.reset();
+            themeSelect.innerHTML = '<option value="">Selecione o ano primeiro...</option>';
+            themeSelect.disabled = true;
+            topicSelect.innerHTML = '<option value="">Selecione a unidade temática primeiro...</option>';
+            topicSelect.disabled = true;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Adicionar desejos
-        function addWish() {
-            const input = document.getElementById('new-wish');
-            const text = input.value.trim();
-            
-            if (text) {
-                const wish = document.createElement('div');
-                wish.className = 'wish';
-                wish.innerHTML = `<p><strong>Você:</strong> "${text}"</p>`;
-                
-                document.getElementById('wishes-container').appendChild(wish);
-                input.value = '';
-                
-                // Rolar para o mais recente
-                const container = document.querySelector('.wishes-scroll');
-                container.scrollTop = container.scrollHeight;
-            }
-        }
-        
-        // Permitir enviar com Enter
-        document.getElementById('new-wish').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                addWish();
-            }
-        });
-        
-        // Efeito na imagem de Kushina
-        document.getElementById('kushina-img').addEventListener('dblclick', function() {
-            this.style.transform = 'scale(1.2) rotate(360deg)';
-            setTimeout(() => {
-                this.style.transform = '';
-            }, 1000);
-            createHearts(15);
-        });
-
-        // Função para criar confetes
-        function createConfetti() {
-            const confettiContainer = document.getElementById('confetti-container');
-            const colors = ['#ff3366', '#ff69b4', '#fff3a5', '#ff3333', '#ffb6c1', '#ff00ff', '#00ff00', '#0099ff'];
-            
-            // Limpar confetes anteriores
-            confettiContainer.innerHTML = '';
-            
-            // Criar 150 confetes
-            for (let i = 0; i < 150; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                
-                // Posição inicial aleatória
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.top = -20 + 'px';
-                
-                // Tamanho aleatório
-                const size = Math.random() * 8 + 5;
-                confetti.style.width = size + 'px';
-                confetti.style.height = size * 1.5 + 'px';
-                
-                // Cor aleatória
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                
-                // Forma aleatória (quadrado ou retângulo)
-                if (Math.random() > 0.5) {
-                    confetti.style.borderRadius = '50%';
-                } else {
-                    confetti.style.borderRadius = Math.random() * 5 + 'px';
-                }
-                
-                // Duração da animação aleatória
-                const duration = Math.random() * 3 + 2;
-                confetti.style.animationDuration = duration + 's';
-                
-                // Atraso aleatório na animação
-                confetti.style.animationDelay = Math.random() * 5 + 's';
-                
-                confettiContainer.appendChild(confetti);
-            }
-        }
-        
-        // Iniciar confetes ao carregar a página
-        window.addEventListener('load', function() {
-            createConfetti();
-            // Criar novos confetes a cada 7 segundos
-            setInterval(createConfetti, 7000);
-        });
-        
-        // Criar confetes quando clicar no botão de celebração
-        document.querySelector('.celebration').addEventListener('click', function() {
-            createConfetti();
-            createHearts(30);
+        // Reset do formulário
+        form.addEventListener('reset', function() {
+            themeSelect.innerHTML = '<option value="">Selecione o ano primeiro...</option>';
+            themeSelect.disabled = true;
+            topicSelect.innerHTML = '<option value="">Selecione a unidade temática primeiro...</option>';
+            topicSelect.disabled = true;
         });
     </script>
 </body>
